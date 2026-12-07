@@ -1,6 +1,6 @@
 # SpendWise – Personal Finance Tracker
 
-A full-stack personal finance management application that helps users track, organize, and manage their daily expenses through a clean and responsive interface.
+A full-stack personal finance tracker built with Vue.js, Node.js, Express, and MongoDB. Features secure authentication, expense management, and a responsive dashboard. Deployed on Render.
 
 **Live Application:** https://spendwise-fkfj.onrender.com
 
