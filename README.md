@@ -1,6 +1,9 @@
 <img width="1470" height="840" alt="Screenshot 2026-12-07 at 3 50 04 PM" src="https://github.com/user-attachments/assets/a621fae2-9620-40ec-874b-cc826cec5d4f" />
+##Login 
 <img width="1470" height="837" alt="Screenshot 2026-12-07 at 3 48 36 PM" src="https://github.com/user-attachments/assets/b8003232-de27-4ffd-827e-c51269983435" />
+##Dashboard
 <img width="1470" height="828" alt="Screenshot 2026-12-07 at 3 48 55 PM" src="https://github.com/user-attachments/assets/8dd03a61-5f29-43e2-9c59-000b7afeaefa" />
+
 <img width="1470" height="834" alt="Screenshot 2026-12-07 at 3 49 10 PM" src="https://github.com/user-attachments/assets/5e682ecf-35f0-49d6-84be-edb14995589b" />
 <img width="1470" height="842" alt="Screenshot 2026-12-07 at 3 49 18 PM" src="https://github.com/user-attachments/assets/9d4a29d9-6b8e-4019-a03c-8d8133aa75ea" />
 <img width="1470" height="834" alt="Screenshot 2026-12-07 at 3 49 29 PM" src="https://github.com/user-attachments/assets/b5ebf461-a9cc-46e6-9130-af2dea92e057" />
