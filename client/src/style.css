@@ -96,24 +96,8 @@ body {
 
 .sidebar-bottom {
   margin-top: auto;
-  min-width: 0;
-  max-width: 100%;
   color: #a9c0b9;
-  line-height: 1.6;
-}
-
-.sidebar-bottom strong {
-  display: block;
-  overflow-wrap: anywhere;
-}
-
-.sidebar-bottom p {
-  max-width: 100%;
-  margin-top: 5px;
-  overflow-wrap: anywhere;
-  word-break: break-word;
-  font-size: 13px;
-  line-height: 1.45;
+  line-height: 2;
 }
 
 /* ========================================
@@ -658,130 +642,53 @@ td {
   }
 }
 
-
-/* Account profile editing and long sidebar email handling */
-.settings-heading-row {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
+/* Keep the desktop sidebar fixed to the viewport */
+@media (min-width: 651px) {
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    align-self: flex-start;
+    overflow-y: auto;
+  }
 }
 
-.settings-heading-row .settings-description { margin-top: 6px; }
-
-.profile-edit-button, .profile-save-button {
-  border: 0;
-  border-radius: 8px;
-  padding: 11px 16px;
-  background: #15966e;
-  color: #fff;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.profile-edit-button:hover, .profile-save-button:hover { background: #117e5c; }
-.profile-save-button:disabled, .profile-cancel-button:disabled { opacity: .6; cursor: not-allowed; }
-
-.profile-form {
-  display: grid;
-  gap: 16px;
-  padding-top: 20px;
-}
-
-.profile-form label {
-  display: grid;
-  gap: 8px;
-  color: #263b38;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.profile-form input {
-  width: 100%;
+/* Prevent long email addresses from overflowing */
+.sidebar-bottom {
   min-width: 0;
-  padding: 12px 14px;
-  border: 1px solid #dce7e2;
-  border-radius: 8px;
-  background: #fff;
-  color: #172b2a;
-  font: inherit;
-  font-weight: 400;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
-.profile-form input:focus { outline: 2px solid #15966e; outline-offset: 1px; }
-.profile-help { color: #87938f; font-size: 12px; line-height: 1.5; }
-.profile-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.profile-cancel-button { padding: 11px 16px; border: 1px solid #dce7e2; border-radius: 8px; background: #fff; color: #435550; font: inherit; font-weight: 600; cursor: pointer; }
-.profile-feedback { margin-top: 14px; font-size: 13px; line-height: 1.5; }
-.profile-error { color: #c0392b; }
-.profile-success { color: #117e5c; }
-.account-email-value { overflow-wrap: anywhere; word-break: break-word; }
-.account-profile-name { min-width: 0; overflow-wrap: anywhere; }
+.sidebar-bottom p {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
 
-@media (max-width: 650px) {
-  .settings-heading-row { align-items: center; }
-  .profile-edit-button { padding: 9px 12px; white-space: nowrap; }
+/* Keep the account section compact */
+.sidebar-bottom {
+  font-size: 14px;
+  line-height: 1.6;
 }
 
 
-/* ========================================
-   FUNCTIONAL SETTINGS PAGE
-======================================== */
-.settings-intro { margin-top: -14px; margin-bottom: 8px; }
-.preferences-form { display: grid; gap: 0; }
-.preference-field { padding: 22px 0; border-bottom: 1px solid #edf0ef; }
-.preference-field > label { display: block; margin-bottom: 7px; color: #263b38; font-size: 15px; font-weight: 700; }
-.preference-field > p { margin-bottom: 12px; color: #82928e; font-size: 13px; line-height: 1.5; }
-.preference-field input, .preference-field select {
-  width: 100%; max-width: 420px; min-height: 44px; padding: 11px 13px;
-  border: 1px solid #dce6e1; border-radius: 8px; background: #fff;
-  color: #172b2a; font: inherit; font-size: 14px;
-}
-.preference-field input:focus, .preference-field select:focus, .profile-form input:focus {
-  outline: none; border-color: #15966e; box-shadow: 0 0 0 3px rgba(21,150,110,.12);
-}
-.preference-field small { display: block; margin-top: 8px; color: #87938f; font-size: 12px; }
-.budget-input-wrap { display: flex; align-items: center; gap: 10px; max-width: 420px; }
-.budget-input-wrap span { min-width: 48px; padding: 12px 10px; border-radius: 8px; background: #edf6f2; color: #147a5b; text-align: center; font-size: 13px; font-weight: 700; }
-.budget-input-wrap input { flex: 1; min-width: 0; }
-.profile-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
-.profile-cancel-button { border: 1px solid #dce6e1; border-radius: 8px; padding: 10px 16px; background: #fff; color: #42534f; font: inherit; font-weight: 600; cursor: pointer; }
-.profile-cancel-button:hover { background: #f5f8f6; }
-.profile-feedback { margin-top: 14px; font-size: 13px; line-height: 1.5; }
-.profile-error { color: #a33131; }
-.profile-success { color: #117e5c; }
-
-/* Persisted dark appearance preference */
-html[data-theme='dark'] body { background: #101918; color: #e6efec; }
-html[data-theme='dark'] .main-content { color: #e6efec; }
-html[data-theme='dark'] .main-content h1,
-html[data-theme='dark'] .main-content h2,
-html[data-theme='dark'] .main-content h3,
-html[data-theme='dark'] .main-content strong { color: #e6efec; }
-html[data-theme='dark'] .main-content p,
-html[data-theme='dark'] .main-content .settings-description,
-html[data-theme='dark'] .main-content .settings-item p { color: #a8b9b3; }
-html[data-theme='dark'] .table-container,
-html[data-theme='dark'] .stat-card { background: #1b2926; border-color: #30413c; color: #e6efec; }
-html[data-theme='dark'] th,
-html[data-theme='dark'] td,
-html[data-theme='dark'] .settings-item,
-html[data-theme='dark'] .preference-field { border-color: #30413c; }
-html[data-theme='dark'] td { color: #d1dfda; }
-html[data-theme='dark'] th { color: #a8b9b3; }
-html[data-theme='dark'] .preference-field > label,
-html[data-theme='dark'] .profile-form label { color: #e6efec; }
-html[data-theme='dark'] .preference-field input,
-html[data-theme='dark'] .preference-field select,
-html[data-theme='dark'] .profile-form input,
-html[data-theme='dark'] .profile-cancel-button { background: #12201d; border-color: #40534c; color: #e6efec; }
-html[data-theme='dark'] .budget-input-wrap span { background: #24443a; color: #75e0b7; }
-html[data-theme='dark'] .account-profile { border-color: #30413c; }
-html[data-theme='dark'] .account-profile p { color: #a8b9b3; }
-
-@media (max-width: 550px) {
-  .settings-heading-row { align-items: flex-start; flex-direction: column; }
-  .profile-edit-button { width: 100%; }
-  .profile-actions button { flex: 1; }
-}
+/* User-selectable application theme */
+:root { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-theme="dark"] body { background: #101a19; color: #e5eeeb; }
+:root[data-theme="dark"] .main-content { background: #101a19; color: #e5eeeb; }
+:root[data-theme="dark"] .stat-card, :root[data-theme="dark"] .table-container, :root[data-theme="dark"] .expense-modal { background: #1b2927; color: #e5eeeb; border-color: #30413d; }
+:root[data-theme="dark"] .stat-card h2, :root[data-theme="dark"] .table-container h3, :root[data-theme="dark"] .settings-form label { color: #e5eeeb; }
+:root[data-theme="dark"] td { color: #d0ded9; }
+:root[data-theme="dark"] th, :root[data-theme="dark"] td, :root[data-theme="dark"] .settings-item, :root[data-theme="dark"] .account-profile { border-color: #30413d; }
+:root[data-theme="dark"] .settings-description, :root[data-theme="dark"] .settings-meta, :root[data-theme="dark"] .settings-item p { color: #a5b6b0; }
+:root[data-theme="dark"] .settings-form input, :root[data-theme="dark"] .settings-form select { background: #12201e; color: #e5eeeb; border-color: #40534d; }
+.settings-form { display: grid; gap: 16px; max-width: 620px; margin-top: 22px; }
+.settings-form label { display: grid; gap: 8px; font-size: 14px; font-weight: 600; color: #314541; }
+.settings-form input, .settings-form select { width: 100%; padding: 12px 13px; border: 1px solid #dce6e1; border-radius: 8px; font: inherit; background: #fff; color: #172b2a; }
+.settings-save { justify-self: start; min-width: 150px; }
+.settings-alert { padding: 11px 14px; border-radius: 8px; font-size: 14px; margin: 12px 0; }
+.settings-alert.success { background: #e7f7ef; color: #126b4b; }
+.settings-alert.error { background: #fff0f0; color: #9b2c2c; }
+.settings-meta { color: #82928e; font-size: 13px; }

@@ -1,199 +1,58 @@
-<img width="1470" height="840" alt="Screenshot 2026-12-07 at 3 50 04 PM" src="https://github.com/user-attachments/assets/a621fae2-9620-40ec-874b-cc826cec5d4f" />
-<img width="1470" height="837" alt="Screenshot 2026-12-07 at 3 48 36 PM" src="https://github.com/user-attachments/assets/b8003232-de27-4ffd-827e-c51269983435" />
-<img width="1470" height="828" alt="Screenshot 2026-12-07 at 3 48 55 PM" src="https://github.com/user-attachments/assets/8dd03a61-5f29-43e2-9c59-000b7afeaefa" />
-
-<img width="1470" height="834" alt="Screenshot 2026-12-07 at 3 49 10 PM" src="https://github.com/user-attachments/assets/5e682ecf-35f0-49d6-84be-edb14995589b" />
-<img width="1470" height="842" alt="Screenshot 2026-12-07 at 3 49 18 PM" src="https://github.com/user-attachments/assets/9d4a29d9-6b8e-4019-a03c-8d8133aa75ea" />
-<img width="1470" height="834" alt="Screenshot 2026-12-07 at 3 49 29 PM" src="https://github.com/user-attachments/assets/b5ebf461-a9cc-46e6-9130-af2dea92e057" />
-<img width="1470" height="841" alt="Screenshot 2026-12-07 at 3 49 42 PM" src="https://github.com/user-attachments/assets/cb081492-16dd-4f23-8a16-2c072a133c8f" />
-
 # SpendWise – Personal Finance Tracker
 
-A full-stack personal finance tracker built with Vue.js, Node.js, Express, and MongoDB. Features secure authentication, expense management, and a responsive dashboard. Deployed on Render.
+Vue 3 + Vite frontend, Express API and MongoDB database.
 
-**Live Application:** https://spendwise-fkfj.onrender.com
+## Project structure
+- `client/` – Vue frontend
+- `server/` – Express API and MongoDB models
 
-**GitHub Repository:** https://github.com/pavi-collab/SpendWise
+## Run locally
+Open two VS Code terminals.
 
-
-## Overview
-
-SpendWise is a web-based expense tracking application designed to make personal financial management simpler and more organized.
-
-Users can create an account, securely log in, record expenses, update or delete transactions, and monitor their overall spending through a centralized dashboard.
-
-The application uses a Vue.js frontend, Node.js and Express backend, and MongoDB Atlas for persistent data storage.
-
-## Features
-
-- **User Authentication:** Account registration and login using JWT-based authentication.
-- **Expense Management:** Create, view, edit, and delete expense records.
-- **Dashboard:** View expenses and monitor total spending.
-- **Persistent Storage:** Store user and expense information in MongoDB Atlas.
-- **User Preferences:** Manage profile information and application preferences.
-- **Responsive Interface:** Access the application across desktop and mobile screen sizes.
-- **Protected Access:** Authenticate API requests using JWT tokens.
-
-## Technology Stack
-
-| Layer | Technologies |
-|---|---|
-| Frontend | Vue.js 3, Vite, JavaScript |
-| Backend | Node.js, Express.js |
-| Database | MongoDB Atlas, Mongoose |
-| Authentication | JSON Web Tokens (JWT) |
-| API | REST API |
-| Deployment | Render |
-| Version Control | Git, GitHub |
-
-## Application Architecture
-
-```text
-              User
-               |
-               v
-       Vue.js Frontend
-        (Render Static Site)
-               |
-               v
-        REST API Requests
-               |
-               v
-       Node.js + Express
-        (Render Web Service)
-               |
-          +----+----+
-          |         |
-          v         v
-     JWT Auth    API Routes
-          |         |
-          +----+----+
-               |
-               v
-         MongoDB Atlas
-          (Database)
-```
-
-## Project Structure
-
-```text
-SpendWise/
-│
-├── client/
-│   ├── public/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── services/
-│   │   ├── views/
-│   │   ├── App.vue
-│   │   └── ...
-│   ├── index.html
-│   ├── package.json
-│   └── vite.config.js
-│
-├── server/
-│   ├── config/
-│   ├── middleware/
-│   ├── models/
-│   ├── routes/
-│   ├── .env
-│   ├── server.js
-│   └── package.json
-│
-└── README.md
-```
-
-## Local Installation and Setup
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/pavi-collab/SpendWise.git
-cd SpendWise
-```
-
-### 2. Configure the backend
-
+Terminal 1:
 ```bash
 cd server
+cp .env.example .env
+# Edit server/.env with your MongoDB URI and a private JWT_SECRET
 npm install
-```
-
-Create a `.env` file inside the server directory:
-
-```env
-PORT=5001
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_generated_secret
-CLIENT_ORIGIN=http://localhost:5173
-```
-
-### 3. Start the backend
-
-```bash
-npm start
-```
-
-### 4. Configure the frontend
-
-Open another terminal:
-
-```bash
-cd client
-npm install
-```
-
-Create a `.env` file inside the client directory:
-
-```env
-VITE_API_BASE_URL=http://localhost:5001
-```
-
-### 5. Start the frontend
-
-```bash
 npm run dev
 ```
 
-Open the local URL provided by Vite in your browser.
+Terminal 2:
+```bash
+cd client
+cp .env.example .env
+# Keep VITE_API_BASE_URL=http://localhost:5001 for local development
+npm install
+npm run dev
+```
+Open the Vite URL printed in the client terminal (normally http://localhost:5173).
 
-## Deployment
+## Environment variables
+Server (`server/.env`): `MONGO_URI`, `JWT_SECRET`, `PORT`, `CLIENT_ORIGIN`.
+Client (`client/.env`): `VITE_API_BASE_URL` only. Never put MongoDB credentials or JWT secrets in the client.
 
-SpendWise is deployed using Render.
+## GitHub
+Commit source files, package-lock files, `.env.example` files and `render.yaml`. Do NOT commit `.env`, `node_modules`, or build output. The root `.gitignore` excludes secrets and dependencies.
 
-- **Frontend:** Render Static Site
-- **Backend:** Render Web Service
-- **Database:** MongoDB Atlas
+## Render API deployment
+Create a Web Service from the GitHub repository:
+- Root Directory: `server`
+- Build Command: `npm install`
+- Start Command: `npm start`
+- Environment: `MONGO_URI` (Atlas connection string), `JWT_SECRET` (long random secret), `CLIENT_ORIGIN` (deployed frontend origin), `NODE_ENV=production`
+- Health check path: `/health`
 
-The frontend communicates with the deployed backend through environment-based API configuration.
+After deployment, verify `https://YOUR-API.onrender.com/health` returns `{ "status": "ok", ... }`.
 
-## Security
+## Frontend deployment
+Create a Static Site from the same repository:
+- Root Directory: `client`
+- Build Command: `npm install && npm run build`
+- Publish Directory: `dist`
+- Environment variable: `VITE_API_BASE_URL=https://YOUR-API.onrender.com`
 
-- JWT-based authentication for protected API requests.
-- Password hashing for account credentials.
-- Environment variables for sensitive configuration.
-- `.env` files excluded from version control.
+Set the backend `CLIENT_ORIGIN` to the exact frontend origin, save changes, and redeploy both services if environment variables change.
 
-**Important:** Never commit database credentials, JWT secrets, or other sensitive environment variables to GitHub.
-
-## Future Improvements
-
-- Expense analytics and interactive visualizations.
-- Monthly and yearly spending summaries.
-- Budget creation and tracking.
-- Expense category comparisons.
-- Data export functionality.
-- Financial insights and spending recommendations.
-
-## Author
-
-**Pavani Dabbugottu**
-
-Master's Student in Computer Science  
-University of New Haven
-
-GitHub: https://github.com/pavi-collab
-
----
-
-*SpendWise – Track smarter. Spend wiser.*
+## Important currency behavior
+Currency preference changes the displayed currency format. It does not automatically convert existing numeric amounts using live exchange rates. If true conversion is required, use a trusted exchange-rate provider and define how historical transactions are stored.

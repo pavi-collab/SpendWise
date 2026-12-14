@@ -6,10 +6,14 @@ const props = defineProps({
   expense: {
     type: Object,
     default: null
-  }
+  },
+  currency: { type: String, default: 'USD' }
 })
 
 const emit = defineEmits(['close', 'save'])
+
+const currencySymbols = { USD: '$', INR: '₹', EUR: '€', GBP: '£', CAD: 'CA$' }
+
 
 const form = ref({
   title: props.expense?.title || '',
@@ -68,7 +72,7 @@ function submitExpense() {
           <option>Other</option>
         </select>
 
-        <label>Amount ($)</label>
+        <label>Amount ({{ currencySymbols[props.currency] || props.currency }})</label>
         <input
           v-model="form.amount"
           type="number"

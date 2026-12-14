@@ -5,6 +5,7 @@ import { RouterView, useRoute } from 'vue-router'
 import Sidebar from './components/Sidebar.vue'
 import AddExpenseModal from './components/AddExpenseModel.vue'
 import { authState, authFetch, clearSession } from './services/auth'
+import { watchEffect } from 'vue'
 
 const route = useRoute()
 const showModal = ref(false)
@@ -14,20 +15,15 @@ const isLoading = ref(false)
 const apiError = ref('')
 
 const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL ||
-  'https://spendwise-api-dvyi.onrender.com'
+  import.meta.env.VITE_API_BASE_URL || 'http://localhost:5001'
 ).replace(/\/$/, '')
 
 const API_URL = `${API_BASE_URL}/api/expenses`
 const isAuthenticated = computed(() => Boolean(authState.user))
 
-watch(
-  () => authState.user?.preferences?.theme,
-  (theme) => {
-    document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light'
-  },
-  { immediate: true }
-)
+watchEffect(() => {
+  document.documentElement.dataset.theme = authState.user?.preferences?.theme || 'light'
+})
 
 async function fetchExpenses() {
   if (!authState.token) {
@@ -156,7 +152,6 @@ function logout() {
           :expenses="expenses"
           :total-expenses="totalExpenses"
           :user="authState.user"
-          :preferences="authState.user?.preferences"
           @add-expense="openAddModal"
           @edit-expense="editExpense"
           @delete-expense="deleteExpense"
@@ -167,6 +162,7 @@ function logout() {
     <AddExpenseModal
       v-if="showModal"
       :expense="selectedExpense"
+      :currency="authState.user?.preferences?.currency || 'USD'"
       @close="showModal = false"
       @save="saveExpense"
     />

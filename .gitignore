@@ -1,21 +1,12 @@
-
-# Dependencies
 node_modules/
-client/node_modules/
-server/node_modules/
-
-# Environment variables and secrets
 .env
 .env.*
 !.env.example
-
-# Build files
+!.env.*.example
 dist/
-client/dist/
-
-# Logs
+coverage/
 *.log
-npm-debug.log*
-
-# Operating system
 .DS_Store
+
+# Local screenshots
+Screenshot*.png

@@ -1,5 +1,12 @@
-# Vue 3 + Vite
+# SpendWise Client
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+## Local setup
+1. Copy `.env.example` to `.env`.
+2. Set `VITE_API_BASE_URL=http://localhost:5001` for local backend development.
+3. Run `npm install` and `npm run dev`.
+4. For a deployed backend, set the variable to its Render URL (without a trailing slash), then rebuild/redeploy the frontend.
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+## Production build
+`npm run build`
+
+Deploy this folder as a static site. Build command: `npm install && npm run build`. Publish directory: `dist`. Add `VITE_API_BASE_URL` as a build-time environment variable in the static-site host.
